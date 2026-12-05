@@ -6,6 +6,7 @@ Cách chạy:
   python adaptive_threshold_seg.py --image anh_that/coins.png --gt anh_that/coins_gt.png --block 101 --C 5 --ksize 5 --bright-objects --tol 3 --out kq_coins
  python adaptive_threshold_seg.py --image anh_that/page.png --gt anh_that/page_gt.png --block 25 --C 10 --ksize 3 --out kq_page
  python adaptive_threshold_seg.py --image anh_cua_ban.jpg --block 51 --C 10 --ksize 5 --out kq_anh_moi
+ python adaptive_threshold_seg.py --image anh_that/mme.png --block 51 --C 10 --ksize 5 --bright-objects --out kq_anh_no_gt
 Yêu cầu: pip install opencv-python numpy matplotlib
 """
 import argparse
@@ -308,7 +309,7 @@ def main():
     ax[1].imshow(gt if gt is not None else np.zeros_like(gray), cmap="gray"); ax[1].set_title("Ảnh tham chiếu (GT)")
     ax[2].hist(gray.ravel(), 128, color="gray")
     ax[2].axvline(t_otsu, color="r", label=f"Otsu T={t_otsu:.0f}")
-    ax[2].legend(); ax[2].set_title("Histogram: 2 đỉnh bị nhòe")
+    ax[2].legend(); ax[2].set_title("Histogram mức xám và ngưỡng Otsu")
     ax[3].imshow(experiments[key_loc][2], cmap="viridis"); ax[3].set_title("Bản đồ ngưỡng cục bộ T(x,y)")
     ax[4].imshow(experiments[key_otsu][0], cmap="gray"); ax[4].set_title("Otsu (toàn cục)")
     ax[5].imshow(experiments[key_loc][0], cmap="gray"); ax[5].set_title("Local Gaussian")
